@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background-color: #f4f7fb;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+    width: 100%;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.error-message {
+    text-align: center;
+    color: #d32f2f;
+    padding: 2rem;
+    background: #ffebee;
+    border-radius: 8px;
+}
+
+.loading {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: #fff;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+    margin-top: auto;
+}
+
+/* AppBar style */
+app-bar {
+    display: block;
+    background: #2c3e50;
+    color: white;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+app-bar header {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+app-bar h1 {
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+app-bar span {
+    margin-left: auto;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Note Form */
+note-form {
+    display: block;
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+note-form h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #1e293b;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border 0.2s;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group .error-message {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    display: none;
+    text-align: left;
+    background: none;
+    padding: 0;
+}
+
+button[type="submit"] {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+    background: #1e2b37;
+}
+
+button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Note Item */
+note-item {
+    display: block;
+    height: 100%;
+}
+
+.note-card {
+    background: var(--card-bg, #ffffff);
+    border-left: 4px solid var(--border-color, #e0e0e0);
+    border-radius: 8px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+.note-card h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: #1e293b;
+}
+
+.note-card p {
+    color: #475569;
+    line-height: 1.5;
+    flex: 1;
+    white-space: pre-wrap;
+}
+
+.note-card small {
+    display: block;
+    margin-top: 0.8rem;
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+.note-card .meta {
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Tombol hapus */
+.note-card .meta button.delete-btn {
+    background: #d32f2f;
+    color: white;
+    border: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-transform: none;
+}
+
+.note-card .meta button.delete-btn:hover {
+    background: #b71c1c;
+}
+
+/* Indikator loading */
+loading-indicator {
+    display: block;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    main {
+        padding: 0 1rem;
+    }
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+    app-bar header {
+        flex-direction: column;
+        text-align: center;
+    }
+    app-bar span {
+        margin-left: 0;
+    }
+}

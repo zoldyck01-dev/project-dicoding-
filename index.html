@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Jika menggunakan webpack, hapus baris berikut. Jika langsung, gunakan baris ini -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <app-bar></app-bar>
+    <main>
+        <note-form></note-form>
+        <div id="notesContainer" class="notes-grid"></div>
+    </main>
+    <footer>
+        <p>&copy; 2026 - Notes App Submission</p>
+    </footer>
+    <!-- Jika menggunakan webpack, hapus script src, karena akan diinjeksi otomatis -->
+    <script src="script.js"></script>
+</body>
+</html>
